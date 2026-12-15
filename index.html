@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#2a1458">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<title>搖呼拉圈大挑戰</title>
+<meta name="claude:search" content="手機直式的搖呼拉圈小遊戲:狂按大大的「搖!」按鈕,讓戴圓框眼鏡的 Q 版女孩在賣場裡轉彩虹呼拉圈,每 5 秒多套一圈,最後一圈套在脖子上並倒數 5 秒。結算畫面有皇冠、彩帶紙屑與最佳分數紀錄。A tap-to-play hula hoop arcade game for phones.">
+<link rel="preload" as="image" href="assets/crown.png">
+<link rel="preload" as="image" href="assets/reference.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <div id="bg" aria-hidden="true"></div>
+
+  <button id="muteBtn" class="mute-btn" type="button" aria-label="靜音切換">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/>
+      <g class="on"><path d="M16 8.5a5 5 0 0 1 0 7" /><path d="M18.5 6a8.5 8.5 0 0 1 0 12" /></g>
+      <g class="off"><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" /></g>
+    </svg>
+  </button>
+
+  <!-- 開始畫面 -->
+  <section id="start" class="screen active" aria-label="開始畫面">
+    <h1 class="title"><span>搖呼拉圈</span><span>大挑戰</span></h1>
+    <div class="start-char"><svg id="startSvg" viewBox="40 52 320 530" aria-hidden="true"></svg></div>
+    <p class="desc">狂按『搖!』,撐過 25 秒!</p>
+    <button id="startBtn" class="big-btn" type="button" disabled>載入中…</button>
+  </section>
+
+  <!-- 遊戲畫面 -->
+  <section id="game" class="screen" aria-label="遊戲畫面">
+    <header class="hud">
+      <div class="hud-spacer"></div>
+      <div class="timebar" aria-label="剩餘時間">
+        <div class="timebar-fill" id="timeFill"></div>
+        <span id="timeText">25 秒</span>
+      </div>
+      <div class="score-box"><small>分數</small><b id="scoreText">0</b><em id="comboText"></em></div>
+    </header>
+    <div id="stage"><svg id="stageSvg" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg></div>
+    <div id="vignette" aria-hidden="true"></div>
+    <div id="fx" aria-live="polite"></div>
+    <div id="countdown" aria-live="assertive"></div>
+    <div class="shake-wrap"><button id="shakeBtn" type="button">搖!</button></div>
+  </section>
+
+  <!-- 結算畫面 -->
+  <section id="result" class="screen" aria-label="結算畫面">
+    <canvas id="confetti" aria-hidden="true"></canvas>
+    <div class="result-inner">
+      <div class="crown-area" id="crownArea">
+        <div class="rays" aria-hidden="true"></div>
+        <div class="crown-box" id="crownBox">
+          <div class="crown-crop"><img id="crownImg" src="assets/crown.png" alt="皇冠" decoding="sync"></div>
+          <svg class="ribbon-svg" id="ribbonSvg" viewBox="200 380 1600 1300" aria-hidden="true">
+            <defs>
+              <path id="ribbonPath" d="M 690 1494 Q 990 1592 1290 1494"/>
+              <filter id="goldGlow" x="-20%" y="-60%" width="140%" height="220%">
+                <feGaussianBlur in="SourceAlpha" stdDeviation="9" result="b"/>
+                <feFlood flood-color="#ffd84a" flood-opacity="0.95"/>
+                <feComposite in2="b" operator="in" result="g"/>
+                <feMerge><feMergeNode in="g"/><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <text id="ribbonText" filter="url(#goldGlow)" text-anchor="middle" dominant-baseline="central"><textPath href="#ribbonPath" startOffset="50%">許景惟---呼拉圈之王</textPath></text>
+          </svg>
+        </div>
+        <div class="twinkles" id="twinkles" aria-hidden="true"></div>
+      </div>
+      <h2 id="belowTitle" class="below-title">許景惟---呼拉圈之王</h2>
+      <div class="stats" id="stats"></div>
+      <button id="againBtn" class="big-btn" type="button">再玩一次</button>
+    </div>
+  </section>
+
+  <div id="debug" hidden></div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
